@@ -1,0 +1,5 @@
+clang-12 -emit-llvm -S thermal.c -o thermal.ll -Xclang -disable-O0-optnone
+opt-12 -S -passes='loop-unroll,mem2reg,licm,dce,cse' \
+    -unroll-count=4 \
+    -unroll-allow-partial \
+    thermal.ll -o thermal_opt.ll
